@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bobby Anggara | Web Developer</title>
+<meta name="description" content="Portfolio AnggaDev – Web Developer & UI Designer. Premium interactive, elegant, mobile-friendly.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050B18;
+  --card:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.15);
+  --primary:#5ddcff;
+  --secondary:#c77dff;
+  --text:#eaeaff;
+  --glow:rgba(93,220,255,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth;transition:all .3s;}
+body{background:linear-gradient(130deg,#050b18,#0a1231);color:var(--text);overflow-x:hidden;transition:all .3s}
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999;transition:.6s}
+#loader.hide{opacity:0;pointer-events:none}
+.spinner{width:45px;height:45px;border:4px solid rgba(255,255,255,.2);border-top:4px solid var(--primary);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav{position:fixed;top:0;left:0;width:100%;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;background:rgba(5,11,24,.65);backdrop-filter:blur(14px);z-index:1000;transition:.3s}
+nav.scrolled{padding:12px 24px}
+.logo{font-weight:700;font-size:1.15rem}
+.menu{display:flex;gap:28px}
+.menu a{color:var(--text);text-decoration:none;opacity:.7;position:relative;font-size:.9rem;transition:.3s}
+.menu a.active,.menu a:hover{opacity:1}
+.menu a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:.3s}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:6px;cursor:pointer;z-index:1100}
+.hamburger span{width:26px;height:3px;background:#fff;border-radius:4px;transition:.4s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(6px,6px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px)}
+@media(max-width:768px){
+  .menu{position:fixed;top:70px;right:-100%;background:rgba(5,11,24,.95);backdrop-filter:blur(16px);width:240px;border-radius:22px;padding:28px;flex-direction:column;gap:20px;transition:.4s;}
+  .menu.show{right:18px}
+  .hamburger{display:flex}
+}
+header{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px;transition:all .3s}
+header h1{font-size:2.8rem;font-weight:700;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;color:transparent;transition:.5s}
+header h1:hover{letter-spacing:2px}
+header p{margin-top:14px;font-size:1.1rem;opacity:.85;transition:.5s}
+.cta{margin-top:32px}
+.cta a{padding:14px 36px;border-radius:50px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#000;text-decoration:none;font-weight:600;transition:.35s;box-shadow:0 0 15px rgba(93,220,255,.2)}
+.cta a:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 0 25px rgba(93,220,255,.45)}
+section{max-width:1000px;margin:auto;padding:90px 16px;transition:all .3s}
+h2{text-align:center;font-size:2.4rem;margin-bottom:60px;opacity:.95;letter-spacing:0.5px;transition:.3s}
+.glass{background:var(--card);border:1px solid var(--border);backdrop-filter:blur(14px);border-radius:22px;padding:28px;transition:.35s;opacity:0;transform:translateY(30px)}
+.glass.visible{opacity:1;transform:translateY(0);transition:all .6s ease;}
+.glass:hover{box-shadow:0 30px 60px rgba(93,220,255,.25);transform:translateY(-6px)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.about p{line-height:1.7;opacity:.9;transition:.3s}
+.about img{width:100%;border-radius:20px;object-fit:cover;max-width:220px;transition:.3s}
+@media(max-width:768px){.about{grid-template-columns:1fr;text-align:center;gap:20px}}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;justify-items:center}
+.skill{width:100%;text-align:center;transition:.3s}
+.skill:hover{box-shadow:0 20px 50px rgba(93,220,255,.2);transform:translateY(-4px)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;justify-items:center}
+.project{width:100%;text-align:center;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--border);transition:.3s}
+.project:hover{box-shadow:0 25px 50px rgba(93,220,255,.25);transform:translateY(-5px)}
+.contact{text-align:center}
+.contact-icons{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.contact-icons a{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--primary),var(--secondary));padding:12px 20px;border-radius:50px;color:#000;text-decoration:none;font-weight:600;transition:.3s}
+.contact-icons a:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 0 20px rgba(93,220,255,.3)}
+.contact-email a{display:inline-block;margin-top:10px;padding:14px 32px;border-radius:50px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#000;font-weight:600;text-decoration:none;transition:.3s}
+.contact-email a:hover{box-shadow:0 0 20px rgba(93,220,255,.3)}
+footer{text-align:center;padding:28px;opacity:.6;font-size:.85rem;transition:.3s}
+</style>
+</head>
+<body>
+<div id="loader"><div class="spinner"></div></div>
+<nav id="nav">
+  <div class="logo">AnggaDev.</div>
+  <div class="menu" id="menu">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="hamburger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+<header id="home">
+  <div>
+    <h1>Bobby Anggara</h1>
+    <p>Web Developer • UI Designer</p>
+    <div class="cta"><a href="#contact">Hire Me</a></div>
+  </div>
+</header>
+<section id="about">
+  <h2>Tentang Saya</h2>
+  <div class="about">
+    <div class="glass" style="display:flex;align-items:center;justify-content:center;padding:10px;">
+      <img src="photo.jpg" alt="Bobby Anggara">
+    </div>
+    <div class="glass" style="display:flex;flex-direction:column;justify-content:center;padding:20px;gap:12px;">
+      <p><strong>Halo! Saya Bobby Anggara</strong>, Web Developer & UI Designer.</p>
+      <p>Website Anda adalah wajah bisnis Anda. Dan saya siap membantu membuat situs yang elegan, cepat, dan nyaman digunakan. Dari personal branding hingga startup, saya membangun website dari nol agar setiap pengunjung terkesan dan percaya pada brand Anda.</p>
+    </div>
+  </div>
+</section>
+<section id="skills">
+  <h2>Keahlian Saya</h2>
+  <div class="skills">
+    <div class="skill glass">HTML & CSS</div>
+    <div class="skill glass">JavaScript</div>
+    <div class="skill glass">UI / UX Design</div>
+    <div class="skill glass">Responsive Website</div>
+  </div>
+</section>
+<section id="projects">
+  <h2>Project Saya</h2>
+  <div class="projects">
+    <div class="project glass">Personal Branding Website</div>
+    <div class="project glass">Company Profile</div>
+    <div class="project glass">Web App Sederhana</div>
+  </div>
+</section>
+<section id="contact" class="contact">
+  <h2>Hubungi Saya:</h2>
+  <div class="contact-icons">
+    <a href="https://wa.me/6285385548442" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width:24px;height:24px;">
+      WhatsApp
+    </a>
+    <a href="https://instagram.com/anggaraaa.b" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" style="width:24px;height:24px;">
+      Instagram
+    </a>
+  </div>
+  <div class="contact-email">
+    <a href="mailto:bobbyenthusiast1@gmail.com">Email</a>
+  </div>
+</section>
+<footer>© 2026 AnggaDev • All Rights Reserved</footer>
+<script>
+window.addEventListener("DOMContentLoaded",()=>{setTimeout(()=>document.getElementById("loader").classList.add("hide"),700);});
+const burger=document.getElementById("burger");
+const menu=document.getElementById("menu");
+burger.onclick=()=>{burger.classList.toggle("active");menu.classList.toggle("show");};
+const nav=document.getElementById("nav");
+const links=document.querySelectorAll(".menu a");
+window.addEventListener("scroll",()=>{
+  nav.classList.toggle("scrolled",window.scrollY>20);
+  let fromTop=window.scrollY+120;
+  links.forEach(link=>{
+    const sec=document.querySelector(link.getAttribute("href"));
+    if(sec && sec.offsetTop<=fromTop && sec.offsetTop+sec.offsetHeight>fromTop){
+      links.forEach(l=>l.classList.remove("active"));
+      link.classList.add("active");
+    }
+  });
+  document.querySelectorAll('.glass').forEach(el=>{
+    const top=el.getBoundingClientRect().top;
+    if(top < window.innerHeight-50){el.classList.add('visible')}
+  });
+});
+</script>
+</body>
+</html>
